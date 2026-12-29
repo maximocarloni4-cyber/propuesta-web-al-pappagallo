@@ -54,3 +54,4 @@ input[type=range]{appearance:none;width:100%;height:46px;background:none;margin:
 .cu{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:18px}.dia{margin-inline:-16px;padding:0 16px}.dia button{flex-basis:66px}.op button{flex:1 0 auto}#rt .op{display:grid;grid-template-columns:repeat(3,1fr)}.cu aside{margin:0 -16px;padding:26px 16px;position:static}.cu aside .bo{width:100%}
 .mes{padding:44px 0 0}.mes ol{grid-template-columns:1fr 1fr;gap:16px 6px}
 .pla{grid-template-columns:minmax(0,1fr);gap:18px;padding:0 0 40px}.pla>img{aspect-ratio:auto;height:min(52svh,440px)}.pla>div{padding:0 16px}.pla h1{font-size:4rem}.pla dl{gap:10px 30px;margin:16px 0}.ac .bo{width:100%}.acom{padding:0 16px 44px}.acom div{grid-template-columns:repeat(3,1fr)}.acom b{font-size:1.35rem}}
+.cmx{text-align:center;padding:26px 18px}.cmx a{display:inline-block;padding:14px 22px;border:2px solid;font-weight:700;text-decoration:none}

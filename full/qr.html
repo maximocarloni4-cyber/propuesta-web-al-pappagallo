@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR para las mesas · Al Pappagallo</title>
+<meta name="description" content="La carta de Al Pappagallo, con precios, para ver desde la mesa.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1A1A1A">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wdth,wght@144,50,500&amp;family=Jost:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="qr.css">
+</head>
+<body class="q-pappagallo"><header class="ctl"><h1>QR para las mesas</h1><p>Cada tarjeta abre la carta con el número de mesa. Se imprimen cuatro por hoja A4.</p><form><label>Desde la mesa<input type="number" id="qa" min="1" max="200" value="1" inputmode="numeric"></label><label>Hasta la mesa<input type="number" id="qb" min="1" max="200" value="8" inputmode="numeric"></label><button type="submit">Imprimir</button></form><a href="menu.html?mesa=1">Ver la carta</a></header><main class="hojas" id="qs"></main><template id="qt"><article class="tj"><img src="../assets/marca.webp" alt="Al Pappagallo" width="990" height="190"><p class="tl">Mirá la carta</p><div class="qr"></div><p class="ti">Apuntá con la cámara</p><p class="tm">Mesa <b></b></p></article></template>
+<script>window.PUB="https://maximocarloni4-cyber.github.io/propuesta-web-al-pappagallo/full/"</script><script src="qr-lib.js"></script><script src="qr.js"></script>
+</body>
+</html>

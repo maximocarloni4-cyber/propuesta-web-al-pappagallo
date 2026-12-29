@@ -1,0 +1,29 @@
+/* Carta de mesa: secciones, filtros, ficha del plato y lo que elige la mesa. No necesita internet después de abrir */
+(()=>{const C=window.CARTA,I=C.items,$=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],pesos=n=>'$'+Math.round(n).toLocaleString('es-AR'),esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const mesa=(new URLSearchParams(location.search).get('mesa')||'').replace(/\D/g,'').slice(0,3);if(mesa){$('.mesa').hidden=false;$('.mesa b').textContent=mesa}
+// lo elegido se guarda cuatro horas: el que viene otro día arranca de cero
+const K=C.id+'.mesa'+mesa;let ped=[],n=2;try{const g=JSON.parse(localStorage.getItem(K));if(g&&Date.now()-g.t<144e5){ped=g.p.filter(x=>I[x.id]&&!I[x.id].no);n=g.n||2}}catch(e){}
+const pre=x=>{const i=I[x.id],o=i.o.find(o=>o[0]===x.o);return o?o[1]:i.p},tot=()=>ped.reduce((a,x)=>a+x.q*pre(x),0),can=()=>ped.reduce((a,x)=>a+x.q,0);
+const guarda=()=>{try{localStorage.setItem(K,JSON.stringify({t:Date.now(),p:ped,n}))}catch(e){}};
+const pinta=()=>{const q=can();$('.bar').hidden=!q;document.body.classList.toggle('con',!!q);$('.bar span').textContent='Ver lo que elegimos ('+q+')';$('.bar b').textContent=pesos(tot());$$('[data-mas1]').forEach(b=>{const q=ped.filter(x=>x.id===b.dataset.mas1).reduce((a,x)=>a+x.q,0);b.textContent=q||'+';b.classList.toggle('on',!!q)});guarda()};
+const suma=(id,o,q=1)=>{const x=ped.find(x=>x.id===id&&x.o===o);if(x)x.q+=q;else ped.push({id,o,q});ped=ped.filter(x=>x.q>0);pinta()};
+const abre=(id,h)=>{const d=$('#'+id);$('.cu',d).innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0;return d};
+const plato=id=>{const i=I[id],v=new Set(i.o.map(o=>o[1])).size>1;abre('pl',`${i.i?`<img src="../assets/${i.i==='foto'?'':'ej/'}${i.i}.webp" alt="${esc(i.n)}">`:''}<div class="in"><h2>${esc(i.n)}</h2><p>${esc(i.l)}</p>${i.v?'<p class="veg">Sin carne</p>':''}${i.s.length?`<dl>${i.s.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:''}${i.o.length&&!i.no?`<fieldset><legend>¿Cómo lo querés?</legend>${i.o.map((o,j)=>`<label><input type="radio" name="op" value="${j}"${j?'':' checked'}><span>${esc(o[0])}</span>${v?`<b>${pesos(o[1])}</b>`:''}</label>`).join('')}</fieldset>`:''}${i.no?`<p class="gr">${esc(i.no)}</p>`:`<button type="button" class="ok" data-ok="${id}"><span>Sumar a la mesa</span><b>${pesos(i.o.length?i.o[0][1]:i.p)}</b></button>`}</div>`)};
+const lista=()=>{if(!can()){$('#pe').close();return}abre('pe',`<div class="in"><h2>Lo que elegimos</h2><ul>${ped.map((x,j)=>`<li><span>${esc(I[x.id].n)}${x.o?`<small>${esc(x.o)}</small>`:''}<b>${pesos(pre(x)*x.q)}</b></span><button type="button" data-q="${j}|-1" aria-label="Uno menos de ${esc(I[x.id].n)}">−</button><i>${x.q}</i><button type="button" data-q="${j}|1" aria-label="Uno más de ${esc(I[x.id].n)}">+</button></li>`).join('')}</ul><p class="to"><span>Total</span><b>${pesos(tot())}</b></p><div class="di"><span>Entre</span><button type="button" data-n="-1" aria-label="Una persona menos">−</button><i>${n}</i><button type="button" data-n="1" aria-label="Una persona más">+</button><b>${pesos(tot()/n)} cada uno</b></div><p class="nt">Es para que se organicen. Los precios finales son los de la cuenta.</p><button type="button" class="ok" data-mozo>Mostrárselo al mozo</button><button type="button" class="va" data-vacia>Empezar de nuevo</button></div>`)};
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-it]');if(!t){if(e.target.matches('dialog[open]'))e.target.close();return}const d=t.dataset;
+ if(d.cierra!==undefined)t.closest('dialog').close();
+ else if(d.mas1){if(I[d.mas1].o.length)plato(d.mas1);else suma(d.mas1,'')}
+ else if(d.ok){const r=$('#pl input:checked'),i=I[d.ok];suma(d.ok,r?i.o[r.value][0]:'');$('#pl').close()}
+ else if(d.ver)lista();
+ else if(d.q){const[j,q]=d.q.split('|');suma(ped[j].id,ped[j].o,+q);const s=$('#pe').scrollTop;lista();$('#pe').scrollTop=s}
+ else if(d.n){n=Math.min(40,Math.max(1,n+ +d.n));guarda();const s=$('#pe').scrollTop;lista();$('#pe').scrollTop=s}
+ else if(d.mozo!==undefined){$('#pe').close();abre('mo',`<div class="in"><h2>${mesa?'Mesa '+mesa:'Nuestro pedido'}</h2><ul>${ped.map(x=>`<li><b>${x.q}</b><span>${esc(I[x.id].n)}${x.o?`<small>${esc(x.o)}</small>`:''}</span></li>`).join('')}</ul></div>`)}
+ else if(d.vacia!==undefined){ped=[];pinta();$('#pe').close()}
+ else if(d.f!==undefined){$$('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b===t));document.body.dataset.solo=d.f;$$('main section').forEach(s=>s.classList.toggle('vac',!!d.f&&!$(`[data-it][data-${d.f}]`,s)));marca();$('.fi').scrollIntoView({block:'nearest'})}
+ else if(d.it)plato(d.it)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-it]')){e.preventDefault();plato(e.target.dataset.it)}});
+$('#pl').addEventListener('change',e=>{const i=I[$('#pl .ok').dataset.ok];$('#pl .ok b').textContent=pesos(i.o[e.target.value][1])});
+// la sección que se está leyendo queda marcada arriba
+const ix=$('.ix div'),as=$$('a',ix);let ult;const marca=()=>{const y=$('.ix').offsetHeight+90;let a;for(const x of as){const s=$(x.getAttribute('href'));if(!x.hidden&&s.offsetHeight&&(!a||s.getBoundingClientRect().top<=y))a=x}for(const x of as){const v=!$(x.getAttribute('href')).offsetHeight;if(x.classList.contains('vac')!==v)x.classList.toggle('vac',v)}if(innerHeight+scrollY>document.documentElement.scrollHeight-60)a=as.filter(x=>$(x.getAttribute('href')).offsetHeight).pop();if(a&&a!==ult){ult=a;as.forEach(x=>x===a?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));ix.scrollTo({left:a.offsetLeft-ix.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}};let ra;addEventListener('scroll',()=>{ra??=requestAnimationFrame(()=>{ra=0;ra=null;marca()})},{passive:true});
+{const d=new Date(),h=d.getHours();if(d.getDay()%6&&h>=11&&h<15)$('.me').hidden=false}
+pinta();marca()})();
