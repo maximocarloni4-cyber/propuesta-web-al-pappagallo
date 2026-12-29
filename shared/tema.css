@@ -1,0 +1,9 @@
+/* Al Pappagallo: colores y letras. Cambiá acá y cambia toda la web */
+:root{
+  --paper:#1A1A1A; --paper2:#262523; --field:#262523;
+  --ink:#F7F3EA; --soft:#DAD4C8; --muted:#AEA799;
+  --line:#3B3834; --edge:#857D6E;
+  --accent:#C9A565; --accent2:#DDBD82; --on:#1A1A1A; --accent-t:#D9B777;
+  --disp:'Roboto Serif',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+  --dw:500; --ds:1.12; --ds3:1.1; --ls:0; --r:2px; --rb:2px; --scheme:dark;
+}
